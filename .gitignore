@@ -1,0 +1,17 @@
+*.p12
+*.keystore
+*.jks
+*.password
+session.dpapi
+tasks.json
+appearance.json
+done.json
+edge-profile/
+edge-collect/
+
+windows/CourseTaskPanel.exe
+node_modules/
+*.bak
+*.bak-course-tasks
+.dafeiyu-course-tasks.json
+
