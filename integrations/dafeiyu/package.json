@@ -1,0 +1,16 @@
+{
+  "name": "dafeiyu-course-tasks",
+  "version": "0.2.0",
+  "private": true,
+  "description": "让大肥鱼桌面宠物点击时显示课程任务面板里未完成的待办",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install-patch": "node install.mjs",
+    "uninstall-patch": "node uninstall.mjs",
+    "test": "node --test tests/install-safety.test.mjs"
+  },
+  "license": "MIT"
+}

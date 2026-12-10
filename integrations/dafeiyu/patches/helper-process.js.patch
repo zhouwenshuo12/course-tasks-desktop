@@ -1,0 +1,39 @@
+--- a/src/helper-process.js
++++ b/src/helper-process.js
+@@ -1,7 +1,7 @@
+ import { spawn } from 'node:child_process'
+ import { existsSync } from 'node:fs'
+ import { fileURLToPath } from 'node:url'
+-import { dirname, resolve } from 'node:path'
++import { dirname, join, resolve } from 'node:path'
+ import { createInterface } from 'node:readline'
+ import {
+   CompanionMessageKind,
+@@ -13,9 +13,26 @@
+ const defaultHelperPath = resolve(here, '..', 'runtime', 'helper.py')
+ const bundledHelperPath = resolve(here, '..', 'runtime', 'bin', 'win32-x64', 'dsh-dafeiyu-helper.exe')
+ 
++// [course-tasks patch] 课程任务卡片要改 runtime/helper.py，而打包的 exe 换不掉脚本，
++// 所以内置 exe 不在时优先用本机 Python 跑源码版（需要 pip install PySide6）。
++function localPython() {
++  const configured = process.env.DSH_DAFEIYU_PYTHON
++  if (configured) return configured
++  const local = process.env.LOCALAPPDATA
++  if (process.platform === 'win32' && local) {
++    for (const version of ['Python314', 'Python313', 'Python312', 'Python311']) {
++      const candidate = join(local, 'Programs', 'Python', version, 'python.exe')
++      if (existsSync(candidate)) return candidate
++    }
++  }
++  return undefined
++}
++
+ function defaultCommand() {
+   if (process.platform === 'win32' && existsSync(bundledHelperPath)) return bundledHelperPath
+-  return process.env.DSH_DAFEIYU_PYTHON || (process.platform === 'win32' ? 'py' : 'python3')
++  const python = localPython()
++  if (python) return python
++  return process.platform === 'win32' ? 'py' : 'python3'
+ }
+ 
+ function defaultArgs(command, helperPath) {

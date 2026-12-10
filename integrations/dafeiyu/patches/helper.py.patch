@@ -1,0 +1,98 @@
+--- a/runtime/helper.py
++++ b/runtime/helper.py
+@@ -204,6 +204,77 @@
+         return False, "余额查询失败", "返回数据无法解析"
+ 
+ 
++# 课程任务面板的数据目录：课程面板把缓存和完成状态都放在这里。
++TASK_PANEL_DATA = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "CourseTaskPanel"
++
++
++def _format_task_deadline(deadline_ms: Any) -> str:
++    """把毫秒时间戳渲染成「今天 23:59 / 明天 08:00 / 12-15 23:59」，未知就留空。"""
++    try:
++        value = int(deadline_ms)
++    except (TypeError, ValueError):
++        return ""
++    if value <= 0 or value > 253402300799999:
++        return ""
++    moment = time.localtime(value / 1000)
++    today = time.localtime()
++    if (moment.tm_year, moment.tm_yday) == (today.tm_year, today.tm_yday):
++        return "今天 " + time.strftime("%H:%M", moment)
++    tomorrow = time.localtime(time.time() + 86400)
++    if (moment.tm_year, moment.tm_yday) == (tomorrow.tm_year, tomorrow.tm_yday):
++        return "明天 " + time.strftime("%H:%M", moment)
++    return time.strftime("%m-%d %H:%M", moment)
++
++
++def fetch_pending_tasks(limit: int = 3) -> tuple[int, str]:
++    """读取课程任务面板的缓存，汇总未完成任务。
++
++    返回 (未完成数量, 明细文本)。缓存不存在时返回 (0, "")，调用方可以退回余额卡片。
++    """
++    tasks_path = TASK_PANEL_DATA / "tasks.json"
++    try:
++        payload = json.loads(tasks_path.read_text(encoding="utf-8-sig"))
++    except (OSError, ValueError):
++        return 0, ""
++    tasks = payload.get("tasks") if isinstance(payload, dict) else payload
++    if not isinstance(tasks, list):
++        return 0, ""
++
++    done: set[str] = set()
++    try:
++        saved = json.loads((TASK_PANEL_DATA / "done.json").read_text(encoding="utf-8-sig"))
++    except (OSError, ValueError):
++        saved = None
++    if isinstance(saved, list):
++        done = {str(item) for item in saved}
++
++    pending = [
++        task for task in tasks
++        if isinstance(task, dict) and str(task.get("id")) not in done
++    ]
++
++    def sort_key(task: dict) -> tuple[int, int]:
++        try:
++            deadline = int(task.get("deadline") or 0)
++        except (TypeError, ValueError):
++            deadline = 0
++        return (0, deadline) if deadline > 0 else (1, 0)
++
++    pending.sort(key=sort_key)
++    if not pending:
++        return 0, ""
++
++    lines = []
++    for index, task in enumerate(pending[:limit], start=1):
++        title = str(task.get("title") or "未命名任务").strip()
++        when = _format_task_deadline(task.get("deadline"))
++        lines.append(f"{index}. {title}" + (f"（{when}）" if when else ""))
++    detail = " · ".join(lines)
++    if len(pending) > limit:
++        detail += f" · 还有 {len(pending) - limit} 项"
++    return len(pending), detail
++
++
+ class EventRecorder:
+     def __init__(self, path: Path | None) -> None:
+         self.path = path
+@@ -1825,6 +1896,17 @@
+                 self.zone_clicks = {}
+ 
+             if fresh_session:
++                # 有未完成的课程任务就先报任务；没有就维持原来的余额卡片。
++                pending_count, pending_detail = fetch_pending_tasks()
++                if pending_count > 0:
++                    self.model.play_overlay("head_pat")
++                    self._show_overlay(
++                        f"还有 {pending_count} 个任务没交",
++                        pending_detail,
++                        "SUCCESS",
++                        6000,
++                    )
++                    return
+                 self._start_balance_fetch(relative_x, relative_y, pet_width, pet_height)
+                 return
+ 
