@@ -2,12 +2,14 @@
 
 Windows 桌宠支持互动、专注计时和额度查询。Android 版通过悬浮窗显示角色，两端功能有差异。
 
-**[从夸克下载 1.3 测试版（Windows / Android）](https://pan.quark.cn/s/0d55d07d0dd4)**
+## 下载 1.3 测试版
+
+点击文件名可从 GitHub 直接下载。也可以使用[夸克网盘备用链接](https://pan.quark.cn/s/0d55d07d0dd4)。
 
 | 平台 | 下载文件 | 运行要求 |
 | --- | --- | --- |
-| Windows | `Lumi-Windows-1.3.exe` | Windows 10 / 11，.NET Framework 4.8，未签名 |
-| Android | `Lumi-Android-1.3.apk` | Android 8 及以上，需允许悬浮窗 |
+| Windows | [Lumi-Windows-1.3.exe](https://github.com/zhouwenshuo12/course-tasks-desktop/raw/refs/heads/lumi-downloads/Lumi/downloads/1.3/Lumi-Windows-1.3.exe) | Windows 10 / 11，.NET Framework 4.8，未签名 |
+| Android | [Lumi-Android-1.3.apk](https://github.com/zhouwenshuo12/course-tasks-desktop/raw/refs/heads/lumi-downloads/Lumi/downloads/1.3/Lumi-Android-1.3.apk) | Android 8 及以上，需允许悬浮窗 |
 
 下载后可在文件所在目录运行 PowerShell 命令 `Get-FileHash .\Lumi-* -Algorithm SHA256`，将结果与源码包提供的 [SHA256SUMS](SHA256SUMS) 逐项比较。若校验值不同，请勿运行。
 
