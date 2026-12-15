@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import json,sys,os
+assert sys.argv[1]=='app-server'
+def read(m):assert json.loads(input())['method']==m
+read('initialize')
+print('{"id":1,"result":{"userAgent":"test"}}',flush=True)
+read('initialized')
+read('account/rateLimits/read')
+print('{"method":"event"}')
+case=os.environ['CASE']
+v={'ok':{'rateLimitsByLimitId':{'codex':{'primary':{'usedPercent':25,'windowDurationMins':300,'resetsAt':1800000000},'secondary':{'usedPercent':100,'windowDurationMins':10080}}}},'bad':{'rateLimits':{'primary':{'usedPercent':120}}}}
+print(json.dumps({'id':2,'error':{'message':'offline'}} if case=='error' else {'id':2,'result':v.get(case,{})}),flush=True)

@@ -1,0 +1,2 @@
+*.sh text eol=lf
+mock/codex.exe text eol=lf

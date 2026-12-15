@@ -1,0 +1,12 @@
+/sdk/
+/classes/
+/dex/
+*.jks
+*.keystore
+*.apk
+*.dll
+*.runtimeconfig.json
+/Lumi-Windows.exe
+bin/
+obj/
+.env
