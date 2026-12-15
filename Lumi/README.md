@@ -1,17 +1,21 @@
-# 小白龙露米 1.3
+<img align="right" src="Lumi/res/drawable/icon.png" alt="珍珠白配色的小白龙露米" width="112">
 
-Windows 桌宠支持互动、专注计时和额度查询。Android 版通过悬浮窗显示角色，两端功能有差异。
+# 小白龙露米 Lumi 1.3 · 珍珠白版
 
-## 下载 1.3 测试版
+露米是一只住在 Windows 桌面或 Android 悬浮窗里的小白龙。点一下和她互动，拖动可以换位置。散步、喝水、吃饼干和打盹都能离线体验。
 
-点击文件名可从 GitHub 直接下载。也可以使用[夸克网盘备用链接](https://pan.quark.cn/s/0d55d07d0dd4)。
+[1.3 发布说明](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/tag/lumi-v1.3) · [独立源码包](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/download/lumi-v1.3/Lumi-Source-1.3.zip) · [MIT 许可证](../LICENSE) · [反馈问题](https://github.com/zhouwenshuo12/course-tasks-desktop/issues)
 
-| 平台 | 下载文件 | 运行要求 |
+## 下载 1.3 公开测试版
+
+| 平台 | 下载 | 第一次使用 |
 | --- | --- | --- |
-| Windows | [Lumi-Windows-1.3.exe](https://github.com/zhouwenshuo12/course-tasks-desktop/raw/refs/heads/lumi-downloads/Lumi/downloads/1.3/Lumi-Windows-1.3.exe) | Windows 10 / 11，.NET Framework 4.8，未签名 |
-| Android | [Lumi-Android-1.3.apk](https://github.com/zhouwenshuo12/course-tasks-desktop/raw/refs/heads/lumi-downloads/Lumi/downloads/1.3/Lumi-Android-1.3.apk) | Android 8 及以上，需允许悬浮窗 |
+| Windows 10 / 11 | [Lumi-Windows-1.3.exe](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/download/lumi-v1.3/Lumi-Windows-1.3.exe) | 需要 .NET Framework 4.8。退出旧版后打开程序，单击显示菜单，右键退出。 |
+| Android 8 及以上 | [Lumi-Android-1.3.apk](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/download/lumi-v1.3/Lumi-Android-1.3.apk) | 安装后允许显示在其他应用上层，开启悬浮桌宠。原地长按 0.9 秒关闭。 |
 
-下载后可在文件所在目录运行 PowerShell 命令 `Get-FileHash .\Lumi-* -Algorithm SHA256`，将结果与源码包提供的 [SHA256SUMS](SHA256SUMS) 逐项比较。若校验值不同，请勿运行。
+Windows 程序未签名。下载后可在文件所在目录运行 PowerShell 命令 `Get-FileHash .\Lumi-* -Algorithm SHA256`，与 [SHA-256 校验清单](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/download/lumi-v1.3/SHA256SUMS.txt) 逐项比较。若校验值不同，请勿运行。
+
+如果 GitHub 下载较慢，可以使用[夸克网盘备用链接](https://pan.quark.cn/s/0d55d07d0dd4)获取 EXE 和 APK。
 
 构建与测试命令均从本说明文件所在的目录执行。
 
@@ -46,7 +50,7 @@ Windows 的 Mode 管理四个状态。Rest 时呼吸、眨眼并根据指针方�
 - API 使用情况来自上次对话响应的 usage.total_tokens 和可用的 x-ratelimit-remaining-requests / tokens 响应头，带时间戳。它们不表示账户资金余额。查询额度不会发送 API 聊天请求。可在 Chat.Parse、Quota.Format 适配新字段。
 - Windows 源码在安装 .NET 桌面开发工作负载和 .NET Framework 4.8 开发包的 Visual Studio 2022 中打开 Lumi/Lumi.csproj，按 F5。也可在已配置的 Windows 环境运行 dotnet build Lumi/Lumi.csproj -c Release。
 
-## 第三步 · 替换立绘
+## 替换立绘
 
 Windows 可在 EXE 旁建立 sprites 文件夹，按下表放入同名透明 PNG，重启加载。建议正方形 512 × 512 或更高分辨率，统一脚底、脸部和中心线。未提供的姿势继续使用内置图集。映射见 Behaviour.cs 的 STATE_IMAGES。
 

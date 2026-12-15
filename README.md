@@ -2,7 +2,7 @@
 
 在 Windows 和 Android 汇总学习通、课堂派的课程待办；Windows 用户还可以启用大肥鱼桌面宠物提醒，点击宠物查看未完成任务。
 
-> 独立项目 · [小白龙露米 1.3](Lumi/README.md) 提供 Windows 和 Android 桌宠。下载、使用和构建说明见项目目录。
+> 同仓库的独立桌宠项目 [小白龙露米 Lumi 1.3](Lumi/README.md) 已公开发布。[下载 Windows 版、Android 版或独立源码包](https://github.com/zhouwenshuo12/course-tasks-desktop/releases/tag/lumi-v1.3)。
 
 ## 功能
 
